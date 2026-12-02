@@ -57,3 +57,29 @@
       location.href = 'mailto:magedshoman@apex-ai.site?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
   })();
+
+  // Whereabout usage count: runs up from zero and draws the route when it first scrolls into view.
+  (function(){
+    var box = document.getElementById('wb-usage'); if (!box) return;
+    var num = box.querySelector('.wb-count'), to = +num.getAttribute('data-to');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still || !('IntersectionObserver' in window) || !window.requestAnimationFrame) return;
+    var fmt = function(n){ return Math.round(n).toLocaleString('en-US'); };
+    box.classList.add('armed'); num.textContent = '0';
+    var run = function(){
+      box.classList.add('is-in');
+      var t0 = null, D = 1700;
+      var step = function(ts){
+        if (t0 === null) t0 = ts;
+        var f = Math.min(1, (ts - t0) / D), e = 1 - Math.pow(1 - f, 3);
+        num.textContent = fmt(to * e);
+        if (f < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ io.disconnect(); run(); } });
+    }, { threshold: 0.45 });
+    io.observe(box);
+  })();
+

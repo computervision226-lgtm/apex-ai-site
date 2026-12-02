@@ -329,9 +329,22 @@
   .wb-shots figcaption{margin-top:.6rem;font-size:.92rem;color:var(--secondary)}
   @media(max-width:860px){.wb-split{grid-template-columns:1fr}.wb-shots{max-width:480px}}
   .wb-cols{margin-top:3rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 3.5rem}
-  .wb-usage{margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--hairline);font-size:1.35rem;color:var(--secondary)}
-  .wb-usage strong{color:var(--ink);font-weight:700}
-  .wb-usage + .wb-cols{margin-top:2.4rem}
+  /* Whereabout usage: a big count that runs up when it scrolls into view, over a route drawn in dots */
+  .wb-usage{margin-top:2.6rem;background:var(--card);color:var(--on-card);border-radius:14px;padding:2.2rem 2.4rem 2rem;
+    display:grid;grid-template-columns:auto 1fr;align-items:end;gap:.4rem 2rem;overflow:hidden}
+  .wb-usage p{margin:0}
+  .wb-usage-num{font-size:clamp(4.2rem,11vw,8rem);font-weight:800;line-height:.9;letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums}
+  .wb-plus{color:#F5C400;margin-left:.04em}
+  .wb-usage-text{font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:600;line-height:1.25;color:var(--on-card);max-width:18ch;padding-bottom:.55rem}
+  .wb-usage-route{grid-column:1 / -1;position:relative;height:14px;margin-top:1.6rem}
+  .wb-route-dots{position:absolute;inset:0 22px 0 0;background:radial-gradient(circle,#F5C400 3.2px,transparent 3.8px) 0 50% / 19px 14px repeat-x;opacity:.9}
+  .wb-route-end{position:absolute;right:0;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#F5C400;box-shadow:0 0 0 5px rgba(245,196,0,.25)}
+  .wb-usage.armed .wb-route-dots{clip-path:inset(0 100% 0 0)}
+  .wb-usage.armed .wb-route-end{transform:scale(0)}
+  .wb-usage.armed.is-in .wb-route-dots{clip-path:inset(0 0 0 0);transition:clip-path 1.7s cubic-bezier(.22,.7,.2,1)}
+  .wb-usage.armed.is-in .wb-route-end{transform:scale(1);transition:transform .45s cubic-bezier(.3,1.6,.5,1) 1.55s}
+  .wb-usage + .wb-cols{margin-top:2.8rem}
+  @media(max-width:640px){.wb-usage{grid-template-columns:1fr;padding:1.7rem 1.5rem 1.5rem}.wb-usage-text{padding-bottom:0;max-width:none}}
   .wb-cols .wb-item{padding:0;border:0}
   .whereabouts .wb-cols + .body{margin-top:1.5rem}
   .wb-gallery-row{margin-top:2.6rem;display:grid;grid-template-columns:3.26fr 1fr 1fr 1fr;gap:1.1rem;align-items:start}
